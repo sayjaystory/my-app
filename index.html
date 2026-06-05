@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบเบิกเงินสวัสดิการเกี่ยวกับการศึกษาบุตร</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+        
+        /* สไตล์สำหรับฟอร์มกระดาษ */
+        .paper-form {
+            background-color: white;
+            padding: 2.5rem;
+            color: black;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* สไตล์สำหรับช่องกรอกข้อมูลเส้นประ */
+        .input-dashed {
+            border: none;
+            border-bottom: 1.5px dashed #4b5563;
+            background: transparent;
+            outline: none;
+            padding: 0 0.5rem;
+            width: 100%;
+            transition: border-color 0.2s;
+            font-family: 'Sarabun', sans-serif;
+            color: #1d4ed8; /* สีน้ำเงินเหมือนหมึกปากกา */
+        }
+
+        .input-dashed:focus {
+            border-bottom: 1.5px dashed #2563eb;
+        }
+
+        /* สไตล์ Checkbox ให้ดูเป็นสี่เหลี่ยมแบบราชการ */
+        .official-checkbox {
+            appearance: none;
+            background-color: #fff;
+            margin: 0;
+            font: inherit;
+            color: currentColor;
+            width: 1.15em;
+            height: 1.15em;
+            border: 1.5px solid currentColor;
+            border-radius: 0.15em;
+            display: grid;
+            place-content: center;
+            transform: translateY(0.2em);
+            cursor: pointer;
+        }
+
+        .official-checkbox::before {
+            content: "";
+            width: 0.65em;
+            height: 0.65em;
+            transform: scale(0);
+            transition: 120ms transform ease-in-out;
+            box-shadow: inset 1em 1em currentColor;
+            background-color: black;
+            transform-origin: center;
+            clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+        }
+
+        .official-checkbox:checked::before {
+            transform: scale(1);
+        }
+
+        /* กล่องเนื้อหาแต่ละส่วน */
+        .form-section {
+            border: 1px solid #000;
+            padding: 1rem;
+            margin-bottom: -1px; /* ให้ขอบซ้อนทับกันเป็นเส้นเดียว */
+        }
+        
+        .flex-row-dashed {
+            display: flex;
+            align-items: flex-end;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 min-h-screen flex items-center justify-center">
+
+    <!-- MAC OS Window Template Wrapper -->
+    <div class="w-full max-w-4xl bg-white rounded-xl shadow-2xl overflow-hidden border border-gray-300">
+        
+        <!-- Mac Window Title Bar -->
+        <div class="bg-gray-200 px-4 py-3 flex items-center border-b border-gray-300">
+            <div class="flex space-x-2">
+                <div class="w-3 h-3 bg-red-500 rounded-full border border-red-600"></div>
+                <div class="w-3 h-3 bg-yellow-400 rounded-full border border-yellow-500"></div>
+                <div class="w-3 h-3 bg-green-500 rounded-full border border-green-600"></div>
+            </div>
+            <div class="mx-auto text-sm font-medium text-gray-600">e-Form: 7223.app</div>
+        </div>
+
+        <!-- Form Content Area -->
+        <div class="paper-form" id="capture-area">
+            <div class="text-right font-bold text-sm mb-4">แบบ 7223</div>
+            
+            <div class="text-center mb-6">
+                <h2 class="text-xl font-bold mb-2">ใบเบิกเงินสวัสดิการเกี่ยวกับการศึกษาบุตร</h2>
+                <p class="font-bold">โปรดทำเครื่องหมาย <span class="text-xl font-normal">✓</span> ลงในช่อง <span class="inline-block w-4 h-4 border border-black ml-1 mr-1"></span> พร้อมทั้งกรอกข้อความที่จำเป็น</p>
+            </div>
+
+            <form id="allowanceForm">
+                
+                <!-- Section 1 -->
+                <div class="form-section">
+                    <div class="flex-row-dashed">
+                        <span class="mr-2">1. ข้าพเจ้า</span>
+                        <input type="text" name="name" class="input-dashed" required>
+                        <span class="mx-2 whitespace-nowrap">ตำแหน่ง</span>
+                        <input type="text" name="position" class="input-dashed" required>
+                    </div>
+                    <div class="flex-row-dashed">
+                        <span class="mr-2">&nbsp;&nbsp;&nbsp;&nbsp;สังกัด</span>
+                        <input type="text" name="department" class="input-dashed" required>
+                        <span class="mx-2 whitespace-nowrap">โทรศัพท์ (ที่ติดต่อได้)</span>
+                        <input type="tel" name="phone" class="input-dashed" required>
+                    </div>
+                </div>
+
+                <!-- Section 2 -->
+                <div class="form-section">
+                    <div class="flex-row-dashed mb-3">
+                        <span class="mr-2">2. คู่สมรสของข้าพเจ้าชื่อ</span>
+                        <input type="text" name="spouseName" class="input-dashed">
+                    </div>
+                    
+                    <div class="pl-8 space-y-2">
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="radio" name="spouseStatus" value="ไม่เป็นข้าราชการ" class="official-checkbox rounded-full">
+                            <span>ไม่เป็นข้าราชการประจำหรือลูกจ้างประจำ</span>
+                        </label>
+                        
+                        <label class="flex items-end gap-3 cursor-pointer w-full">
+                            <div class="flex items-center gap-3">
+                                <input type="radio" name="spouseStatus" value="เป็นข้าราชการ" class="official-checkbox rounded-full">
+                                <span>เป็นข้าราชการ</span>
+                            </div>
+                            <div class="flex items-center gap-3 ml-4">
+                                <input type="radio" name="spouseStatus" value="ลูกจ้างประจำ" class="official-checkbox rounded-full">
+                                <span>ลูกจ้างประจำ</span>
+                            </div>
+                            <span class="ml-4 whitespace-nowrap">ตำแหน่ง</span>
+                            <input type="text" name="spousePosition" class="input-dashed flex-grow">
+                            <span class="mx-2 whitespace-nowrap">สังกัด</span>
+                            <input type="text" name="spouseDepartment" class="input-dashed flex-grow">
+                        </label>
+
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="radio" name="spouseStatus" value="พนักงานรัฐวิสาหกิจ" class="official-checkbox rounded-full">
+                            <span>เป็นพนักงานหรือลูกจ้างใน รัฐวิสาหกิจ/หน่วยงานของทางราชการ ราชการส่วนท้องถิ่น</span>
+                        </label>
+
+                        <label class="flex items-end gap-3 cursor-pointer w-full flex-wrap">
+                            <div class="flex items-center gap-3">
+                                <input type="radio" name="spouseStatus" value="หน่วยงานอื่นใด" class="official-checkbox rounded-full">
+                                <span>กรุงเทพมหานคร องค์กรอิสระ องค์การมหาชน หรือหน่วยงานอื่นใด</span>
+                            </div>
+                            <div class="flex w-full mt-2">
+                                <span class="mr-2 whitespace-nowrap">ตำแหน่ง</span>
+                                <input type="text" name="spouseOtherPosition" class="input-dashed flex-grow">
+                                <span class="mx-2 whitespace-nowrap">สังกัด</span>
+                                <input type="text" name="spouseOtherDepartment" class="input-dashed flex-grow">
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Section 3 -->
+                <div class="form-section">
+                    <div class="mb-2">3. ข้าพเจ้าเป็นผู้มีสิทธิและขอใช้สิทธิเนื่องจาก</div>
+                    <div class="pl-8 space-y-2">
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="radio" name="claimRight" value="บิดา" class="official-checkbox rounded-full" required>
+                            <span>เป็นบิดาชอบด้วยกฎหมาย</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="radio" name="claimRight" value="มารดา" class="official-checkbox rounded-full">
+                            <span>เป็นมารดา</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Section 4 -->
+                <div class="form-section border-b-0 border-l-0 border-r-0 pb-0">
+                    <div class="mb-4">4. ข้าพเจ้าได้จ่ายเงินสำหรับการศึกษาของบุตร ดังนี้</div>
+                    
+                    <!-- Child 1 Block -->
+                    <div class="pl-8 mb-6 relative">
+                        <div class="flex-row-dashed">
+                            <span class="mr-2">1) บุตรชื่อ</span>
+                            <input type="text" name="child1Name" class="input-dashed">
+                            <span class="mx-2 whitespace-nowrap">เกิดเมื่อ</span>
+                            <input type="text" name="child1Dob" class="input-dashed">
+                        </div>
+                        <div class="flex-row-dashed">
+                            <span class="mr-2">เป็นบุตรลำดับที่ (ของบิดา)</span>
+                            <input type="text" name="child1OrderFather" class="input-dashed w-16">
+                            <span class="mx-2">เป็นบุตรลำดับที่ (ของมารดา)</span>
+                            <input type="text" name="child1OrderMother" class="input-dashed">
+                        </div>
+                        <div class="flex-row-dashed">
+                            <span class="mr-2">(กรณีเป็นบุตรแทนที่บุตรซึ่งถึงแก่กรรมแล้ว) แทนที่บุตรลำดับที่</span>
+                            <input type="text" name="child1ReplaceOrder" class="input-dashed">
+                        </div>
+                        <div class="flex-row-dashed">
+                            <span class="mr-2">สถานศึกษา</span>
+                            <input type="text" name="child1School" class="input-dashed">
+                            <span class="mx-2">อำเภอ</span>
+                            <input type="text" name="child1District" class="input-dashed">
+                            <span class="mx-2">จังหวัด</span>
+                            <input type="text" name="child1Province" class="input-dashed">
+                        </div>
+                        
+                        <div class="flex flex-col ml-12 mt-2 gap-2">
+                            <div class="flex items-center gap-4">
+                                <span class="w-20">ชั้นที่ศึกษา</span>
+                                <input type="text" name="child1Grade" class="input-dashed w-32 mr-4">
+                                <span>(1)</span>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" name="child1FeeTuition" value="เงินบำรุงการศึกษา" class="official-checkbox">
+                                    <span>เงินบำรุงการศึกษา</span>
+                                </label>
+                            </div>
+                            <div class="flex items-end gap-4 ml-24 pl-8">
+                                <span>(2)</span>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" name="child1FeeStudy" value="เงินค่าเล่าเรียน" class="official-checkbox">
+                                    <span>เงินค่าเล่าเรียน</span>
+                                </label>
+                                <span class="ml-4">จำนวน</span>
+                                <input type="number" name="child1Amount" class="input-dashed w-32 text-center">
+                                <span>บาท</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- สิ้นสุดส่วนบุตรคนที่ 1 (สามารถคัดลอก HTML Block นี้ไปทำบุตรคนที่ 2, 3 ได้ตามโครงสร้างเดียวกัน) -->
+
+                </div>
+
+                <!-- Submit Button Area -->
+                <div class="mt-8 flex justify-end border-t pt-4">
+                    <button type="submit" id="submitBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-8 rounded-lg shadow-md transition-colors flex items-center gap-2">
+                        <span>ส่งข้อมูลเข้าระบบ</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Message Box (สำหรับแจ้งเตือนแทน Alert) -->
+    <div id="messageModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="bg-white rounded-xl shadow-2xl p-6 max-w-sm w-full mx-4 transform transition-all">
+            <div class="text-center">
+                <div id="modalIcon" class="mx-auto flex items-center justify-center h-12 w-12 rounded-full mb-4">
+                    <!-- Icon will be injected here via JS -->
+                </div>
+                <h3 id="modalTitle" class="text-lg font-medium text-gray-900 mb-2"></h3>
+                <p id="modalMessage" class="text-sm text-gray-500 mb-6"></p>
+                <button onclick="closeModal()" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-blue-600 text-base font-medium text-white hover:bg-blue-700 focus:outline-none sm:text-sm">
+                    ตกลง
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 🔴 สำคัญ: นำ Web App URL ที่ได้จาก Google Apps Script มาใส่ตรงนี้ ---
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby_YOUR_SCRIPT_ID_HERE/exec'; 
+
+        const form = document.getElementById('allowanceForm');
+        const submitBtn = document.getElementById('submitBtn');
+        
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // เช็คว่าได้ใส่ URL หรือยัง
+            if(SCRIPT_URL.includes('YOUR_SCRIPT_ID_HERE')){
+                showModal('error', 'ข้อผิดพลาด', 'กรุณาใส่ URL ของ Google Apps Script ในไฟล์ HTML ก่อนครับ');
+                return;
+            }
+
+            // เปลี่ยนปุ่มเป็นสถานะกำลังโหลด
+            const originalBtnContent = submitBtn.innerHTML;
+            submitBtn.innerHTML = `<svg class="animate-spin -ml-1 mr-2 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> <span>กำลังบันทึกข้อมูล...</span>`;
+            submitBtn.disabled = true;
+
+            // รวบรวมข้อมูลจากฟอร์ม
+            const formData = new FormData(form);
+            const dataObj = {};
+            formData.forEach((value, key) => {
+                // หากมี key ซ้ำ (เช่น Checkbox) ให้จับรวมเป็น Array (string)
+                if (dataObj[key]) {
+                    dataObj[key] = `${dataObj[key]}, ${value}`;
+                } else {
+                    dataObj[key] = value;
+                }
+            });
+
+            try {
+                // ส่งข้อมูลไปยัง Google Apps Script (ใช้ text/plain ป้องกัน CORS preflight)
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8',
+                    },
+                    body: JSON.stringify(dataObj)
+                });
+                
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    showModal('success', 'สำเร็จ!', 'บันทึกข้อมูลลง Google Sheet เรียบร้อยแล้ว');
+                    form.reset(); // ล้างฟอร์ม
+                } else {
+                    showModal('error', 'เกิดข้อผิดพลาด', result.message || 'ไม่สามารถบันทึกข้อมูลได้');
+                }
+            } catch (error) {
+                console.error("Error:", error);
+                showModal('error', 'เกิดข้อผิดพลาดในการเชื่อมต่อ', 'กรุณาตรวจสอบ URL ของ Web App หรือการเชื่อมต่ออินเทอร์เน็ต');
+            } finally {
+                // คืนค่าปุ่มกลับมาเหมือนเดิม
+                submitBtn.innerHTML = originalBtnContent;
+                submitBtn.disabled = false;
+            }
+        });
+
+        // ฟังก์ชันจัดการ Modal แจ้งเตือน
+        function showModal(type, title, message) {
+            const modal = document.getElementById('messageModal');
+            const modalIcon = document.getElementById('modalIcon');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalMessage = document.getElementById('modalMessage');
+
+            modalTitle.innerText = title;
+            modalMessage.innerText = message;
+
+            if (type === 'success') {
+                modalIcon.className = 'mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100 mb-4';
+                modalIcon.innerHTML = `<svg class="h-6 w-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>`;
+            } else {
+                modalIcon.className = 'mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-red-100 mb-4';
+                modalIcon.innerHTML = `<svg class="h-6 w-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('messageModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
